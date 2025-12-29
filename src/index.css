@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium Marine Gold & Abyss Palette */
+    --background: 225 40% 5%;
+    /* Deep Abyss */
+    --foreground: 45 20% 98%;
+    /* Warm White */
+
+    --card: 225 35% 8%;
+    --card-foreground: 45 20% 98%;
+
+    --popover: 225 35% 8%;
+    --popover-foreground: 45 20% 98%;
+
+    /* Luxurious Gold Primary */
+    --primary: 42 70% 50%;
+    --primary-foreground: 225 40% 5%;
+
+    /* Steel/Platinum Secondary */
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 45 20% 98%;
+
+    /* Muted navy tones */
+    --muted: 220 20% 12%;
+    --muted-foreground: 220 15% 70%;
+
+    /* Premium Gold Accent */
+    --accent: 42 80% 55%;
+    --accent-foreground: 225 40% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 45 20% 98%;
+
+    --border: 220 20% 15%;
+    --input: 220 20% 15%;
+    --ring: 42 70% 50%;
+
+    --radius: 0.5rem;
+    /* Sharper, more elegant radius */
+
+    /* Custom Premium Colors */
+    --navy-deep: 225 40% 5%;
+    --navy-dark: 225 35% 8%;
+    --navy-medium: 220 25% 15%;
+    --steel: 220 15% 40%;
+    --steel-light: 220 15% 70%;
+    --teal-electric: 42 80% 55%;
+    /* Remapped to Gold for backward compat */
+    --teal-glow: 42 80% 65%;
+    --white-pure: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(225, 40%, 4%) 0%, hsl(225, 35%, 8%) 50%, hsl(225, 40%, 6%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(225, 35%, 10%) 0%, hsl(225, 35%, 7%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(42, 80%, 50%) 0%, hsl(48, 90%, 65%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(42, 80%, 50%, 0.15) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-card: 0 10px 40px -10px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 255, 255, 0.1);
+    --shadow-glow: 0 0 60px hsl(42, 80%, 50%, 0.15);
+    --shadow-button: 0 4px 20px hsl(42, 80%, 50%, 0.25);
+
+    /* Sidebar */
+    --sidebar-background: 225 40% 5%;
+    --sidebar-foreground: 45 20% 98%;
+    --sidebar-primary: 42 70% 50%;
+    --sidebar-primary-foreground: 225 40% 5%;
+    --sidebar-accent: 220 20% 12%;
+    --sidebar-accent-foreground: 45 20% 98%;
+    --sidebar-border: 220 20% 15%;
+    --sidebar-ring: 42 70% 50%;
+  }
+
+  .dark {
+    /* Default is dark */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    background-image: radial-gradient(circle at 50% 0%, hsl(225, 35%, 12%), transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Manrope', sans-serif;
+    @apply font-bold tracking-tight text-white;
+  }
+}
+
+@layer components {
+
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-card/50 backdrop-blur-xl border border-border/50 rounded-xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Glow Effect */
+  .glow-teal {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Animated Gradient Border */
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: calc(var(--radius) + 1px);
+    background: var(--gradient-accent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .gradient-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Text Gradient */
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section Padding */
+  .section-padding {
+    @apply py-20 md:py-32 px-4 md:px-8;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Animated underline for links */
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Grid Pattern Background */
+  .grid-pattern {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+@layer utilities {
+
+  /* Fade animations */
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  .animate-rotate-slow {
+    animation: rotateSlow 20s linear infinite;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsl(185, 85%, 45%, 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 40px hsl(185, 85%, 45%, 0.5);
+    }
+  }
+
+  @keyframes rotateSlow {
+    from {
+      transform: rotateY(0deg);
+    }
+
+    to {
+      transform: rotateY(360deg);
+    }
+  }
+
+  /* Stagger delays for animations */
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .delay-500 {
+    animation-delay: 500ms;
+  }
+}
